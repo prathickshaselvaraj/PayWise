@@ -177,6 +177,11 @@ public class PaymentConfirmationActivity extends AppCompatActivity {
      */
     private void setupListeners() {
         // PIN input
+        // Make PIN dots clickable to focus EditText
+        View.OnClickListener focusListener = v -> etPin.requestFocus();
+        for (View dot : pinDots) {
+            dot.setOnClickListener(focusListener);
+        }
         etPin.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}

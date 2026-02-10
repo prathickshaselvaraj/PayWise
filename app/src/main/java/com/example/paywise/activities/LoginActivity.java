@@ -7,6 +7,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.paywise.R;
 import com.example.paywise.MainActivity;
@@ -51,6 +52,7 @@ public class LoginActivity extends AppCompatActivity {
         initializeDAOs();
         loadUserData();
         setupListeners();
+        setupBackPressHandler();
     }
 
     /**
@@ -101,6 +103,13 @@ public class LoginActivity extends AppCompatActivity {
      * Setup PIN input listener
      */
     private void setupListeners() {
+        // Make PIN dots clickable to focus EditText
+        View.OnClickListener focusListener = v -> etPin.requestFocus();
+        for (View dot : pinDots) {
+            dot.setOnClickListener(focusListener);
+        }
+
+        // PIN input text watcher
         etPin.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -121,9 +130,23 @@ public class LoginActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
+        // Forgot PIN link
         tvForgotPin.setOnClickListener(v -> {
             // TODO: Implement forgot PIN flow
             showError("Forgot PIN feature coming soon");
+        });
+    }
+
+    /**
+     * Setup back press handler - exit app on back press
+     */
+    private void setupBackPressHandler() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Exit app on back press from login
+                finishAffinity();
+            }
         });
     }
 
@@ -216,11 +239,5 @@ public class LoginActivity extends AppCompatActivity {
      */
     private void hideError() {
         tvErrorMessage.setVisibility(View.GONE);
-    }
-
-    @Override
-    public void onBackPressed() {
-        // Exit app on back press from login
-        finishAffinity();
     }
 }

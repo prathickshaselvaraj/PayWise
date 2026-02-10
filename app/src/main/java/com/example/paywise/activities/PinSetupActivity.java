@@ -96,6 +96,16 @@ public class PinSetupActivity extends AppCompatActivity {
      */
     private void setupListeners() {
         // PIN input listener
+        // Make PIN dots clickable to focus EditText
+        View.OnClickListener focusCreatePinListener = v -> etPin.requestFocus();
+        for (View dot : pinDots) {
+            dot.setOnClickListener(focusCreatePinListener);
+        }
+
+        View.OnClickListener focusConfirmPinListener = v -> etConfirmPin.requestFocus();
+        for (View dot : confirmPinDots) {
+            dot.setOnClickListener(focusConfirmPinListener);
+        }
         etPin.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
